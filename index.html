@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#cbb79b; --hint:#fff8e8; --hint-shadow:rgba(60,25,8,.85);
+  --bg:#8fa6bf; --hint:#fff8e8; --hint-shadow:rgba(60,25,8,.85);
   --ui-bg:rgba(255,255,255,.78); --ui-ink:#3a2a08;
   --paper:#fffaf0; --paper-ink:#3a2a08; --paper-soft:#8a6d2a; --gold:#d8a21c;
   color-scheme:light;
@@ -19,13 +19,13 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#140d0b; --hint:#fff3d6; --hint-shadow:rgba(0,0,0,.75);
+    --bg:#1c2333; --hint:#fff3d6; --hint-shadow:rgba(0,0,0,.75);
     --ui-bg:rgba(16,16,48,.7); --ui-ink:#fff3d6;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#140d0b; --hint:#fff3d6; --hint-shadow:rgba(0,0,0,.75);
+  --bg:#1c2333; --hint:#fff3d6; --hint-shadow:rgba(0,0,0,.75);
   --ui-bg:rgba(16,16,48,.7); --ui-ink:#fff3d6;
   color-scheme:dark;
 }
@@ -133,8 +133,8 @@ var T = {                    // idővonal másodpercben, a koppintástól számo
   burst: 0.85, done: 4.5
 };
 var THEMES = {
-  day:   { wall:0xe6d8c0, hemiSky:0xfff3e0, hemiGround:0xc9a57e, hemi:0.42, key:0.45, window:0x9ecbf7, bloom:0.3, fire:0.7 },
-  night: { wall:0x9a7f68, hemiSky:0x9a7460, hemiGround:0x4a2f22, hemi:0.24, key:0.42, window:0x18265a, bloom:0.7, fire:1.5 }
+  day:   { wall:0x8fa6bf, hemiSky:0xfff3e0, hemiGround:0xc9a57e, hemi:0.42, key:0.45, window:0x9ecbf7, bloom:0.3, fire:0.7 },
+  night: { wall:0x4a5a78, hemiSky:0x9a7460, hemiGround:0x4a2f22, hemi:0.24, key:0.42, window:0x18265a, bloom:0.7, fire:1.5 }
 };
 
 var $ = function(id){ return document.getElementById(id); };
@@ -598,11 +598,11 @@ function drawFront(g, W, H){
   gg.addColorStop(0, '#b98a1e'); gg.addColorStop(.5, '#f0cf6a'); gg.addColorStop(1, '#b98a1e');
   g.strokeStyle = gg; g.lineWidth = 5; rrect(g, 30, 30, W - 60, H - 60, 30); g.stroke();
   g.lineWidth = 1.6; rrect(g, 44, 44, W - 88, H - 88, 20); g.stroke();
-  scissors(g, W / 2 - 6, 200, 3.4, '#a67c17');
+  scissors(g, W / 2 - 6, 185, 3.2, '#a67c17');
   g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = '#35260a';
-  fitText(g, COUPON.line1, '700', 158, W - 150); g.fillText(COUPON.line1, W / 2, 440);
-  fitText(g, COUPON.line2, '700', 158, W - 150); g.fillText(COUPON.line2, W / 2, 580);
-  g.fillStyle = '#8a6a22'; fitText(g, COUPON.sub, 'italic 600', 86, W - 200); g.fillText(COUPON.sub, W / 2, 680);
+  fitText(g, COUPON.line1, '700', 142, W - 160); g.fillText(COUPON.line1, W / 2, 410);
+  fitText(g, COUPON.line2, '700', 142, W - 160); g.fillText(COUPON.line2, W / 2, 585);
+  g.fillStyle = '#8a6a22'; fitText(g, COUPON.sub, 'italic 600', 76, W - 200); g.fillText(COUPON.sub, W / 2, 690);
   var ny = H * (1 - (NOTCH_Y + CH / 2) / CH);
   g.strokeStyle = '#c59a2c'; g.lineWidth = 4; g.setLineDash([16, 14]);
   g.beginPath(); g.moveTo(70, ny); g.lineTo(W - 70, ny); g.stroke(); g.setLineDash([]);
